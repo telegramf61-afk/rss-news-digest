@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Example News</title><link>https://example.com/</link><description>Synthetic test data</description>
+  <item><title>خبر تازه!</title><link>https://example.com/one</link></item>
+  <item><title>خبر تازه</title><link>https://example.com/repost</link></item>
+  <item><title>هەواڵێکی نوێ</title><link>https://example.com/two</link></item>
+</channel></rss>
