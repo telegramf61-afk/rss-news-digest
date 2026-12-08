@@ -1,21 +1,32 @@
 # RSS News Digest
 
-A small, offline Python utility that turns saved public RSS or Atom feeds into a plain-text digest for manual review and sharing. It keeps one copy of each normalised headline and preserves a link to the original article. Digest headings are available in Persian and Sorani; article titles stay in their original language.
+Turn saved public RSS and Atom feeds into a deduplicated digest to review and copy into Telegram, or export the results as JSON. Built with Python's standard library; no API key, account, network connection or third-party packages are needed.
 
 ## Quick start
 
-Requires Python 3.8+; no third-party packages, account, or API key.
+Requires Python 3.10+.
 
 ```sh
 python digest.py --lang ckb sample.xml
-python digest.py --lang fa feed1.xml feed2.xml
+python digest.py --lang fa --show-source --newest --limit 10 feed1.xml feed2.xml
+python digest.py --format json --skip-invalid feed1.xml feed2.xml
 python -m unittest -v
 ```
 
-The sample contains three entries and produces two headlines. Put saved UTF-8 RSS or Atom files in the same folder and substitute their filenames. The example URLs are placeholders, not news sources.
+The sample is synthetic: three entries produce two headlines. For real use, download feed files yourself, save them as UTF-8, and pass their paths. The digest heading can be Persian (`fa`) or Sorani Kurdish (`ckb`). The tool does not translate headlines or generate summaries.
 
-## Scope
+| Flag | Behaviour |
+| --- | --- |
+| `--show-source` | Show feed titles alongside text headlines. |
+| `--newest` | Sort parsed dates newest first; undated items come last. |
+| `--limit N` | Return at most N entries. Without `--newest`, stops reading once enough items are found. |
+| `--format json` | Emit an array of title, URL, source and UTC publication date (or null). |
+| `--skip-invalid` | Warn on standard error and continue with other feeds. |
 
-This first version does not fetch feeds, translate or summarise articles, compare paraphrases, or post to Telegram. Duplicate titles are matched after basic script, punctuation and whitespace normalisation. The first matching article is kept. Review the digest before sharing and check the source's terms if you plan to republish material.
+## How duplicates and links are handled
 
-Issues and pull requests are welcome, especially test feeds with no private data, language fixes, and documentation improvements. See LICENSE for reuse terms.
+The first copy wins if either the normalised headline or cleaned URL matches. The tool normalises common Persian and Arabic letter variants and removes common tracking parameters from links while keeping other parameters and fragments. It does not compare paraphrases. Inputs larger than 2 MB and XML with DTDs or entity declarations are rejected. Only absolute HTTP(S) links are included; the tool never visits them. Review the output before posting and check the source's terms if you plan to republish material.
+
+## Contributing
+
+Useful first contributions include tests for public feed formats, Sorani and Persian text edge cases, and documentation improvements. Use synthetic or publicly shareable fixtures. Run `python -m unittest -v` before opening a pull request. See LICENSE for MIT reuse terms.
